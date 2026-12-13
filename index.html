@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohanul Islam Bhubon portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a final-year computing student aiming at AI engineering roles. Visitors read a short intro, browse filterable project cards with detail popups, flip skill cards and ask a small scripted assistant about the work. Warm cream background, black bold type and a tan accent, in the style of the Nova agency template.">
+<meta name="description" content="Final-year BSc Computing Systems student at Ulster University London. Aspiring AI engineer building full-stack and cloud apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#141312);--bg2:light-dark(#f4f0e9,#1d1b19);--card:light-dark(#fff,#211f1c);--ink:light-dark(#161616,#f4f0e9);--mute:light-dark(#68635d,#b9aea2);--line:light-dark(#ddd4c9,#3a3530);--acc:#b98b6e;--acc2:light-dark(#4f3223,#ead9cc);--btn:light-dark(#161616,#fffdf9);--btnink:light-dark(#fffdf9,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(32px,5vw,50px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,64px)}
+section{padding:clamp(64px,8vw,120px) 0}
+.kicker{color:var(--acc);font-weight:700;font-size:13px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;font:700 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1.5px solid var(--btn);background:var(--btn);color:var(--btnink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-weight:800;letter-spacing:.18em;text-decoration:none}
+nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-weight:500;color:var(--mute)}nav a:hover{color:var(--ink)}
+#theme{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+@media(max-width:760px){nav a{display:none}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top">BHUBON</a>
+  <nav><a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#ask">Ask me</a><a href="#contact">Contact</a>
+  <button id="theme" aria-label="Switch light or dark theme">◐</button></nav>
+</div></header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px)}
+.hero h1 span{color:var(--acc)}
+.type{display:block;color:var(--acc);min-height:1.1em}
+.type::after{content:"";display:inline-block;width:3px;height:.85em;background:var(--acc);margin-left:6px;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{font-size:18px;color:var(--mute);max-width:34em;margin:22px 0 30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.arch{border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2);box-shadow:0 28px 80px -32px #16161661;position:relative}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:grayscale(1) contrast(1.05)}
+.badge{position:absolute;left:16px;bottom:16px;background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.badge i{width:9px;height:9px;border-radius:50%;background:#2f9e6a;box-shadow:0 0 0 4px #2f9e6a33}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.arch{max-width:420px;width:100%;margin:0 auto}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="kicker">BSc Computing Systems · Ulster University London</div>
+    <h1>Hi, I'm Rohanul. <span class="type" id="typed" aria-live="polite">AI Engineer</span></h1>
+    <p>Final-year student building full-stack web apps, deploying them to the cloud and bringing AI into real products. Graduating August 2027 and looking for graduate roles and internships.</p>
+    <div class="ctas"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="Rohanul-Islam-Bhubon-CV.pdf">Download CV</a></div>
+  </div>
+  <div class="arch reveal"><img src="photo.jpg" alt="Rohanul standing on a bridge over the London docks, black and white"><div class="badge"><i></i>Open to graduate roles</div></div>
+</div></section>
+
+<style>
+.stats{padding:0 0 clamp(48px,6vw,80px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:36px}
+.stat b{display:block;font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1}
+.stat span{color:var(--mute);font-size:14px}
+@media(max-width:640px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="stats"><div class="wrap">
+  <div class="stat reveal"><b data-n="4">0</b><span>Projects shipped and deployed</span></div>
+  <div class="stat reveal"><b data-n="8" data-s="+">0</b><span>Languages and frameworks</span></div>
+  <div class="stat reveal"><b data-n="1.5" data-s=" yrs">0</b><span>Team leadership at KFC</span></div>
+  <div class="stat reveal"><b data-n="2027">0</b><span>Graduating, Ulster University</span></div>
+</div></div>
+
+<style>
+#work{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px inherit;font-family:inherit;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
+.proj:hover{transform:translateY(-4px);box-shadow:0 14px 40px -24px #16161647}
+.proj .tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:light-dark(#ead9cc,#3a2a20);color:var(--acc2)}
+.proj h3{font-size:24px}.proj p{margin:0;color:var(--mute)}.proj .more{margin-top:auto;font-weight:700;color:var(--acc)}
+.proj[hidden]{display:none}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+dialog{border:0;border-radius:28px;padding:0;max-width:640px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#16161699}
+.dlg{padding:32px}.dlg h3{font-size:30px;margin:10px 0 14px}.dlg ul{padding-left:20px;color:var(--mute)}.dlg .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section id="work"><div class="wrap">
+  <div class="head"><div><div class="kicker">Selected work</div><h2>Things I've built</h2></div>
+  <div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="AI">AI</button><button aria-pressed="false" data-f="Web">Web</button><button aria-pressed="false" data-f="Cloud">Cloud</button></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<style>
+.flips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.flip{perspective:900px;height:260px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip:hover .inner,.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;padding:24px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);background:var(--card)}
+.face.back{transform:rotateY(180deg);background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.face .n{font-size:44px;font-weight:800;color:var(--acc);line-height:1}.face h3{font-size:24px}.face small{color:var(--mute)}
+.back ul{margin:0;padding-left:18px;line-height:1.9}
+@media(max-width:900px){.flips{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.flips{grid-template-columns:1fr}}
+</style>
+<section id="skills"><div class="wrap">
+  <div class="kicker">What I work with</div><h2>Skills <span style="color:var(--acc)">in four areas</span></h2>
+  <div class="flips" id="flips"></div>
+</div></section>
+
+<style>
+#journey{background:var(--btn);color:var(--btnink)}
+#journey .kicker{color:var(--acc)}
+.tl{margin-top:40px;display:grid;gap:0}
+.step{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:24px 0;border-top:1px solid color-mix(in srgb,var(--btnink) 18%,transparent)}
+.step b{color:var(--acc);font-size:18px}.step h3{font-size:22px;margin-bottom:6px}.step p{margin:0;opacity:.75}
+@media(max-width:600px){.step{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="journey"><div class="wrap">
+  <div class="kicker">Journey</div><h2>Education and experience</h2>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+.chat{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,32px);display:grid;gap:16px;max-width:820px}
+.log{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto;padding-right:4px}
+.msg{max-width:85%;padding:12px 16px;border-radius:20px;white-space:pre-line}
+.bot{background:var(--bg2);border-bottom-left-radius:6px}.me{align-self:flex-end;background:var(--btn);color:var(--btnink);border-bottom-right-radius:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px inherit;font-family:inherit;cursor:pointer}
+.chips button:hover{border-color:var(--acc)}
+form{display:flex;gap:10px}form input{flex:1;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font:16px inherit;font-family:inherit}
+.note{font-size:13px;color:var(--mute);margin:0}
+</style>
+<section id="ask"><div class="wrap">
+  <div class="kicker">Ask me</div><h2>Got a question? <span style="color:var(--acc)">Ask away.</span></h2>
+  <div class="chat">
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form id="ask-form"><input id="q" placeholder="Ask about my projects, skills or availability" aria-label="Your question" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+    <p class="note">A small scripted assistant that answers from my CV, not a live AI model.</p>
+  </div>
+</div></section>
+
+<style>
+#contact{background:var(--bg2);text-align:center}
+#contact h2{font-size:clamp(40px,7vw,80px)}
+#contact p{color:var(--mute);max-width:36em;margin:18px auto 30px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.copy{margin-top:20px;font-size:15px;color:var(--mute)}
+footer{padding:28px 0;font-size:13px;color:var(--mute)}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section id="contact"><div class="wrap">
+  <div class="kicker">Contact</div><h2>Let's build <span style="color:var(--acc)">together</span></h2>
+  <p>I'm looking for graduate roles and internships in AI engineering and full-stack development, starting 2027 or sooner for internships.</p>
+  <div class="links">
+    <button class="btn" id="copyMail">Copy email</button>
+    <a class="btn ghost" href="https://www.linkedin.com/in/rohanul-islam-bhubon-60230b351/">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/Bhubon78">GitHub</a>
+  </div>
+  <div class="copy" id="mailNote">rohanulislamb@gmail.com · +44 7301 354275</div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Rohanul Islam Bhubon</span><span>Design based on Nova by <a href="https://themewagon.com/">ThemeWagon</a> and <a href="https://webscale.pl/">WebScale</a></span></div></footer>
+
+<script>
+{
+const P=[
+ {t:'One Inbox',f:['AI','Web','Cloud'],s:'An AI-assisted inbox that brings every social media platform into one place for influencers.',tech:'Supabase · Render · LLM API',
+  pts:['Brings messages from several social media apps into one inbox','AI summarises conversations, flags urgent messages and suggests replies','Multi-user sign-up, deployed live on Render with a Supabase database'],
+  links:[['Live site','https://one-inbox.onrender.com']]},
+ {t:'Kotha & Frame',f:['Web','Cloud'],s:'A creative agency platform with a public site and a staff/admin workspace.',tech:'JavaScript · HTML/CSS · GitHub Actions',
+  pts:['About 4,600 lines of JavaScript across public and admin views','GitHub Actions deploys the site to GitHub Pages on every push','Accessibility built in, with skip links and keyboard focus'],
+  links:[['Code','https://github.com/Bhubon78/kotha-frame-live']]},
+ {t:'Budget Travel Planner API',f:['Web'],s:'A REST API that helps travellers plan London trips and keep spending on budget.',tech:'Python · Flask · MongoDB · JWT',
+  pts:['Find attractions within budget, save day plans and record expenses','JWT authentication and bcrypt password hashing','Routes organised with Flask Blueprints'],
+  links:[['Code','https://github.com/Bhubon78/travelBE']]},
+ {t:'Azure REST API',f:['Cloud'],s:'An ASP.NET Core API with CORS, deployed to Azure App Service for COM682.',tech:'C# · ASP.NET Core · Azure',
+  pts:['Configured CORS so a front end on another origin can call the API','Deployed and managed on Azure App Service'],
+  links:[['Code','https://github.com/Bhubon78/com682-lab05-api']]}];
+const S=[
+ {n:'01',t:'AI',d:'Putting LLMs into real products',l:['LLM APIs','Prompt engineering','AI summaries and replies']},
+ {n:'02',t:'Full-stack',d:'From database to interface',l:['Angular · TypeScript','Laravel · PHP','Flask · Python']},
+ {n:'03',t:'Cloud',d:'Shipping it so people can use it',l:['Microsoft Azure','Render · Supabase','GitHub Actions CI/CD']},
+ {n:'04',t:'Data and APIs',d:'Clean, secure back ends',l:['REST APIs','MongoDB · PostgreSQL','JWT authentication']}];
+const T=[
+ {y:'2024 – 2027',t:'BSc Computing Systems, Ulster University London',p:'Final year. Modules include Cloud Computing (COM682) and Full Stack Strategies and Development (COM661).'},
+ {y:'2025 – now',t:'Team Leader, KFC London',p:'Part of the management team: running shifts, training new staff and keeping guest experience high at busy times.'},
+ {y:'2021',t:'HSC, Science, Majid Jarina School and College',p:'Higher Secondary Certificate in Shariatpur, Dhaka, Bangladesh.'}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map((p,i)=>`<button class="proj reveal" data-i="${i}" data-f="${p.f.join(' ')}"><div class="tags">${p.f.map(f=>`<span class="tag">${f}</span>`).join('')}</div><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><small style="color:var(--mute)">${esc(p.tech)}</small><span class="more">View details →</span></button>`).join('');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  grid.querySelectorAll('.proj').forEach(c=>c.hidden=b.dataset.f!=='all'&&!c.dataset.f.includes(b.dataset.f));
+}));
+const dlg=document.getElementById('dlg'),body=document.getElementById('dlgBody');
+grid.addEventListener('click',e=>{const c=e.target.closest('.proj');if(!c)return;const p=P[c.dataset.i];
+  body.innerHTML=`<button class="x" aria-label="Close">×</button><div class="tags" style="display:flex;gap:6px">${p.f.map(f=>`<span class="tag">${f}</span>`).join('')}</div><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><small style="color:var(--mute)">${esc(p.tech)}</small><div class="row">${p.links.map(([a,h])=>`<a class="btn" href="${h}">${a}</a>`).join('')}</div>`;
+  dlg.showModal();});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
+
+document.getElementById('flips').innerHTML=S.map(s=>`<button class="flip reveal" aria-label="${s.t} skills"><div class="inner"><div class="face"><span class="n">${s.n}</span><div><h3>${s.t}</h3><small>${s.d}</small></div></div><div class="face back"><h3>${s.t}</h3><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></button>`).join('');
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('on')));
+
+document.getElementById('tl').innerHTML=T.map(s=>`<div class="step reveal"><b>${s.y}</b><div><h3>${s.t}</h3><p>${s.p}</p></div></div>`).join('');
+
+const words=['AI Engineer','Full-Stack Developer','Cloud Builder'],el=document.getElementById('typed');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still){let w=0,c=words[0].length,del=true;
+  const tick=()=>{const s=words[w];if(del){c--;if(c===0){del=false;w=(w+1)%words.length}}else{c++;if(c===words[w].length){del=true;el.textContent=words[w];return setTimeout(tick,1800)}}
+    el.textContent=words[w].slice(0,c)||'​';setTimeout(tick,del?45:90)};
+  setTimeout(tick,1800);}
+
+const count=b=>{const n=+b.dataset.n,s=b.dataset.s||'',dec=n%1?1:0,t0=performance.now();
+  const run=t=>{const k=Math.min((t-t0)/1400,1),v=n*(1-(1-k)**3);b.textContent=(n>=1000?Math.round(v):v.toFixed(dec))+s;if(k<1)requestAnimationFrame(run)};
+  still?b.textContent=n+s:requestAnimationFrame(run)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const b=e.target.querySelector('[data-n]');if(b)count(b);io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+
+const A=[
+ [/project|built|work|portfolio/,'My main projects are One Inbox (an AI-assisted inbox for influencers), Kotha & Frame (an agency platform with CI/CD), a Flask travel budget API and an Azure-deployed .NET API. Scroll up to "Things I\'ve built" for details.'],
+ [/ai|llm|machine|ml|gpt|model/,'In One Inbox I use an LLM API to summarise conversations, flag urgent messages and suggest replies. I\'m now learning more AI engineering, like working with LLM APIs in larger apps.'],
+ [/skill|stack|language|tech|know/,'Python, JavaScript, TypeScript, PHP, C# and SQL. Frameworks: Angular, Laravel, Flask and ASP.NET Core. Cloud: Azure, Render, Supabase and GitHub Actions.'],
+ [/study|uni|degree|ulster|education|graduat/,'I\'m in my final year of BSc Computing Systems at Ulster University, London campus, graduating in August 2027.'],
+ [/kfc|job|experience|lead|work experience/,'I\'m a Team Leader on the management team at KFC in London, where I run shifts, train new staff and look after guest experience.'],
+ [/hire|available|intern|role|open|visa|start/,'I\'m open to graduate roles and internships in AI engineering and full-stack development. The best way to reach me is rohanulislamb@gmail.com.'],
+ [/contact|email|phone|reach|linkedin/,'Email: rohanulislamb@gmail.com\nPhone: +44 7301 354275\nLinkedIn and GitHub links are in the Contact section below.'],
+ [/hi|hello|hey|salam/,'Hi! Ask me about my projects, skills, studies or availability.']];
+const QS=['What have you built?','How do you use AI?','What are your skills?','Are you available?'];
+const log=document.getElementById('log');
+const say=(t,who)=>{const d=document.createElement('div');d.className='msg '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight};
+const answer=q=>{const s=q.toLowerCase();const hit=A.find(([r])=>r.test(s));return hit?hit[1]:'I don\'t have an answer for that one. Try asking about my projects, skills, studies or availability, or email me at rohanulislamb@gmail.com.'};
+const ask=q=>{q=q.trim();if(!q)return;say(q,'me');setTimeout(()=>say(answer(q),'bot'),350)};
+say('Hi, I\'m Rohanul\'s portfolio assistant. Pick a question or type your own.','bot');
+document.getElementById('chips').innerHTML=QS.map(q=>`<button type="button">${q}</button>`).join('');
+document.getElementById('chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)});
+document.getElementById('ask-form').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('q');ask(i.value);i.value=''});
+
+document.getElementById('copyMail').addEventListener('click',async()=>{const n=document.getElementById('mailNote');
+  try{await navigator.clipboard.writeText('rohanulislamb@gmail.com');n.textContent='Email copied: rohanulislamb@gmail.com'}catch(err){n.textContent='rohanulislamb@gmail.com · +44 7301 354275'}});
+
+const root=document.documentElement;
+try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(err){}
+document.getElementById('theme').addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(err){}});
+}
+</script>
+</body>
+</html>
